@@ -22,6 +22,7 @@ augroup ZF_Plugin_nerdtree_augroup
     autocmd!
     autocmd FileType nerdtree
                 \  setlocal tabstop=2
+                \| nnoremap <buffer><silent> q :call ZF_Plugin_nerdtree_quit()<cr>
                 \| nmap <buffer><silent> <leader>ze :NERDTreeToggle<cr>:NERDTreeFind<cr>
                 \| nmap <buffer><silent> cd \NERDTree?cd\NERDTree?CD:pwd<cr>
                 \| nmap <buffer><silent> X gg\NERDTree?X
@@ -29,6 +30,11 @@ augroup ZF_Plugin_nerdtree_augroup
                 \| nnoremap <buffer><silent> cf :call ZF_Plugin_nerdtree_excludeToggle()<cr>
     autocmd User ZFIgnoreOnUpdate call ZF_Plugin_nerdtree_excludeUpdate()
 augroup END
+function! ZF_Plugin_nerdtree_quit()
+    if &filetype == 'nerdtree'
+        silent! bdelete
+    endif
+endfunction
 function! ZF_Plugin_nerdtree_excludeUpdate()
     if exists('b:ZF_Plugin_nerdtree_excludeToggleFlag')
         let g:NERDTreeIgnore = ZF_Plugin_nerdtree_excludeList()
@@ -84,7 +90,7 @@ let g:NERDTreeMapOpenVSplit = ''
 let g:NERDTreeMapPreview = ''
 let g:NERDTreeMapPreviewSplit = ''
 let g:NERDTreeMapPreviewVSplit = ''
-let g:NERDTreeMapQuit = 'q'
+let g:NERDTreeMapQuit = '\NERDTree?q'
 let g:NERDTreeMapRefresh = ''
 let g:NERDTreeMapRefreshRoot = 'r'
 let g:NERDTreeMapToggleBookmarks = ''
