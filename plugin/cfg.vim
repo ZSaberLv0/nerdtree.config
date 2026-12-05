@@ -31,6 +31,7 @@ augroup ZF_Plugin_nerdtree_augroup
     autocmd User ZFIgnoreOnUpdate call ZF_Plugin_nerdtree_excludeUpdate()
 augroup END
 function! ZF_Plugin_nerdtree_quit()
+    normal \NERDTree?q
     if &filetype == 'nerdtree'
         silent! bdelete
     endif
